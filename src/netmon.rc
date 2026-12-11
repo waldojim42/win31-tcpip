@@ -1,0 +1,35 @@
+/* The network monitor's settings window */
+#include <windows.h>
+#include "netmonrc.h"
+#include "about.rc"
+
+SETTINGS DIALOG 20, 20, 190, 168
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Network Settings"
+BEGIN
+    CONTROL "Get addresses automatically (DHCP)", ID_USE_DHCP, "button",
+            BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP, 8, 6, 174, 10
+    CONTROL "Use these addresses:", ID_USE_TYPED, "button",
+            BS_AUTORADIOBUTTON, 8, 18, 174, 10
+
+    LTEXT "IP address:", ID_IP_LABEL, 22, 34, 62, 8, WS_GROUP
+    EDITTEXT ID_IP_ADDRESS, 90, 32, 80, 12
+    LTEXT "Subnet mask:", ID_MASK_LABEL, 22, 49, 62, 8
+    EDITTEXT ID_SUBNET_MASK, 90, 47, 80, 12
+    LTEXT "Gateway:", ID_GATEWAY_LABEL, 22, 64, 62, 8
+    EDITTEXT ID_GATEWAY, 90, 62, 80, 12
+    LTEXT "DNS server:", ID_DNS_LABEL, 22, 79, 62, 8
+    EDITTEXT ID_DNS_SERVER, 90, 77, 80, 12
+
+    LTEXT "Computer name:", -1, 8, 101, 80, 8
+    EDITTEXT ID_HOST_NAME, 90, 99, 92, 12, ES_AUTOHSCROLL
+    LTEXT "Packet driver:", -1, 8, 117, 80, 8
+    CONTROL "Find automatically", ID_FIND_DRIVER, "button",
+            BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP, 90, 116, 92, 10
+    CONTROL "Use interrupt", ID_USE_INTERRUPT, "button",
+            BS_AUTORADIOBUTTON, 90, 130, 60, 10
+    EDITTEXT ID_INTERRUPT, 152, 129, 30, 12, WS_GROUP | WS_TABSTOP
+
+    DEFPUSHBUTTON "OK", IDOK, 42, 149, 46, 14, WS_GROUP
+    PUSHBUTTON "Cancel", IDCANCEL, 102, 149, 46, 14
+END

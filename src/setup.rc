@@ -1,0 +1,19 @@
+/* SETUP's first page */
+#include <windows.h>
+#include "about.rc"
+
+WELCOME DIALOG 30, 30, 200, 128
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "TCP/IP Setup"
+BEGIN
+    CTEXT "TCP/IP for Windows 3.1", -1, 8, 8, 184, 8
+    CTEXT "by WaldoJim42", -1, 8, 20, 184, 8
+    CTEXT "Built with Claude", -1, 8, 32, 184, 8
+    CTEXT "Free to use and share, with no warranty.", -1, 8, 48, 184, 8
+    LTEXT "Next will install networking, into this folder:",
+          -1, 8, 70, 184, 8
+    LTEXT "", ID_INSTALL_FOLDER, 8, 82, 184, 8
+    PUSHBUTTON "License details...", ID_LICENSE_DETAILS, 8, 106, 70, 14
+    DEFPUSHBUTTON "Next >", IDOK, 98, 106, 44, 14
+    PUSHBUTTON "Cancel", IDCANCEL, 148, 106, 44, 14
+END

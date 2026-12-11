@@ -1,0 +1,26 @@
+/* The About and license windows, included by netmon.rc and setup.rc */
+#include "aboutrc.h"
+
+/* license.bin is LICENSE.TXT, prepared by the build script */
+LICENSE_TEXT RCDATA license.bin
+
+LICENSE DIALOG 10, 10, 260, 180
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "License Details"
+BEGIN
+    EDITTEXT ID_LICENSE_TEXT, 6, 6, 248, 150,
+             ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    DEFPUSHBUTTON "OK", IDOK, 107, 161, 46, 14
+END
+
+ABOUT DIALOG 30, 30, 180, 96
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+BEGIN
+    CTEXT "TCP/IP for Windows 3.1", -1, 8, 8, 164, 8
+    CTEXT "by WaldoJim42", -1, 8, 20, 164, 8
+    CTEXT "Built with Claude", -1, 8, 32, 164, 8
+    CTEXT "Free to use and share, with no warranty.", -1, 8, 50, 164, 8
+    PUSHBUTTON "License details...", ID_LICENSE_DETAILS, 28, 74, 70, 14
+    DEFPUSHBUTTON "OK", IDOK, 108, 74, 44, 14
+END
