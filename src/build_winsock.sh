@@ -1,13 +1,20 @@
 #!/bin/sh
 # Build WINSOCK.DLL, the network monitor, SETUP and the test programs.
-# Usage: src/build_winsock.sh <output directory>
+# Usage: src/build_winsock.sh <output directory> [286|386]
+# The 286 build (the default) runs on a 286 or better. The 386 build needs a
+# 386 or better.
 set -e
 
 if [ -z "$1" ]; then
-    echo "usage: $0 <output directory>" >&2
+    echo "usage: $0 <output directory> [286|386]" >&2
     exit 1
 fi
 Output_Dir="$1"
+case "${2:-286}" in
+    286) Cpu_Option="-2"; Assembler_Option="" ;;
+    386) Cpu_Option="-3"; Assembler_Option="-DBUILD_386" ;;
+    *)   echo "unknown processor '$2': use 286 or 386" >&2; exit 1 ;;
+esac
 
 export WATCOM="${WATCOM:-$HOME/claude/tools/openwatcom}"
 export PATH="$WATCOM/armo64:$PATH"
@@ -18,10 +25,10 @@ Lwip_Dir="$Source_Dir/../third_party/lwip/src"
 mkdir -p "$Output_Dir"
 cd "$Output_Dir"
 
-# 386 code, large memory model, C99. -bd builds for a DLL, and -zu tells the
+# Large memory model, C99. -bd builds for a DLL, and -zu tells the
 # compiler the stack (the caller's) is not in the DLL's data segment. -s turns
 # off stack checks, which assume a program's own stack and misfire in a DLL.
-Dll_Options="-zq -3 -ml -zu -bd -s -bt=windows -za99 -w3"
+Dll_Options="-zq $Cpu_Option -ml -zu -bd -s -bt=windows -za99 -w3"
 
 # A notice stored inside every file we build (at most 255 characters). The
 # Open Watcom license asks for one wherever its runtime library is included.
@@ -111,7 +118,7 @@ for source_file in "$Lwip_Dir"/core/*.c "$Lwip_Dir"/core/ipv4/*.c \
     echo "file $object_file" >> winsock.lnk
 done
 
-nasm -f obj -o pktrecv.obj "$Source_Dir/pktrecv.asm"
+nasm -f obj $Assembler_Option -o pktrecv.obj "$Source_Dir/pktrecv.asm"
 echo "file pktrecv.obj" >> winsock.lnk
 
 wlink option quiet @winsock.lnk
@@ -119,7 +126,7 @@ wlink option quiet @winsock.lnk
 # The rest are ordinary Windows programs, linked to WINSOCK.DLL if they use it
 for program in socktest fetchtest helptest asynctst servtest speedtst \
                moretest; do
-    wcl -zq -3 -ml -bt=windows -l=windows -k8192 -i="$Source_Dir" \
+    wcl -zq $Cpu_Option -ml -bt=windows -l=windows -k8192 -i="$Source_Dir" \
         "$Link_Notice" \
         -fe="$program.exe" "$Source_Dir/$program.c" winsock.lib
 done
@@ -137,12 +144,12 @@ add_resources() {
 }
 
 # SETUP also needs ddeml.lib, to talk to Program Manager
-wcl -zq -3 -ml -bt=windows -l=windows -k8192 -i="$Source_Dir" -fe=setup.exe \
+wcl -zq $Cpu_Option -ml -bt=windows -l=windows -k8192 -i="$Source_Dir" -fe=setup.exe \
     "$Link_Notice" \
     "$Source_Dir/setup.c" "$Source_Dir/about.c" ddeml.lib
 add_resources setup
 
-wcl -zq -3 -ml -bt=windows -l=windows -k8192 -i="$Source_Dir" -fe=netmon.exe \
+wcl -zq $Cpu_Option -ml -bt=windows -l=windows -k8192 -i="$Source_Dir" -fe=netmon.exe \
     "$Link_Notice" \
     "$Source_Dir/netmon.c" "$Source_Dir/settingsdlg.c" "$Source_Dir/about.c" \
     winsock.lib

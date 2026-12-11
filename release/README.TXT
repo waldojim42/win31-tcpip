@@ -2,8 +2,8 @@ TCP/IP for Windows 3.1
 by WaldoJim42 - Built with Claude
 License: see LICENSE.TXT
 
-NEEDS: a 386 or better, Windows 3.1 in 386 Enhanced mode, a network card,
-and a DOS packet driver for that card.
+NEEDS: a 286 or better, Windows 3.1, a network card, and a DOS packet
+driver for that card.
 
 
 1. LOAD THE PACKET DRIVER (in DOS, before Windows)

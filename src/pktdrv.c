@@ -1,5 +1,5 @@
 /*
- * Access to a DOS packet driver from 16-bit Windows (386 or later).
+ * Access to a DOS packet driver from 16-bit Windows (286 or later).
  *
  * Windows runs us in protected mode, but the packet driver is a real mode
  * program. We call it through DPMI (INT 31h), and it calls us back through

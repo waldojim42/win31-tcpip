@@ -20,7 +20,12 @@
 ; The buffers are used in a circle. A slot whose length is 0 is free. This
 ; routine fills slots in order and pktdrv.c empties them in the same order.
 
+; BUILD_386 is set by the build script for the 386 version
+%ifdef BUILD_386
         cpu 386
+%else
+        cpu 286
+%endif
         bits 16
 
 ; Offsets inside the DPMI real mode register block
@@ -118,7 +123,12 @@ _Receive_Callback:
         push    word [es:di + NOTIFY_WINDOW]    ; window
         push    word NOTIFY_MESSAGE             ; message
         push    word 0                          ; wParam
+%ifdef BUILD_386
         push    dword 0                         ; lParam
+%else
+        push    word 0                          ; lParam, in two halves
+        push    word 0
+%endif
         call    (seg POSTMESSAGE):POSTMESSAGE
         pop     di
         pop     es

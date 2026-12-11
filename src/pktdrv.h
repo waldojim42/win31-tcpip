@@ -1,4 +1,4 @@
-/* Access to a DOS packet driver from 16-bit Windows (386 or later) */
+/* Access to a DOS packet driver from 16-bit Windows (286 or later) */
 #ifndef PKTDRV_H
 #define PKTDRV_H
 
